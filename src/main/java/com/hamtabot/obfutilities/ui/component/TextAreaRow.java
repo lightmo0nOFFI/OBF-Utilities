@@ -18,6 +18,7 @@ public class TextAreaRow extends Component {
     private final Consumer<String> onChange;
     private String value;
     private ThemedEditBox box;
+    private boolean newlines;
 
     public TextAreaRow(String placeholder, int maxLength, String value, Consumer<String> onChange) {
         this.placeholder = placeholder;
@@ -25,6 +26,12 @@ public class TextAreaRow extends Component {
         this.value = value;
         this.onChange = onChange;
         rebuild(100);
+    }
+
+    /** Lets Enter start a new line, for texts that are not sent in the chat. */
+    public TextAreaRow multiline() {
+        newlines = true;
+        return this;
     }
 
     @Override
@@ -64,7 +71,7 @@ public class TextAreaRow extends Component {
     public boolean keyPressed(int keyCode) {
         if (!box.isFocused()) return false;
         if (keyCode == GLFW.GLFW_KEY_ESCAPE) { box.setFocused(false); return true; }
-        if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) return true;
+        if (!newlines && (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)) return true;
         box.keyPressed(keyCode, 0, 0);
         return true;
     }

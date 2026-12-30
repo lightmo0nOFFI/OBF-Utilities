@@ -1,5 +1,6 @@
 package com.hamtabot.obfutilities.ui;
 
+import com.hamtabot.obfutilities.hud.NoteHud;
 import com.hamtabot.obfutilities.OBFUtilities;
 import com.hamtabot.obfutilities.bossbar.BarLayout;
 import com.hamtabot.obfutilities.debug.DebugOverlay;
@@ -91,6 +92,7 @@ public class HudEditScreen extends Screen {
     private List<HudElement> elements() {
         List<HudElement> list = new ArrayList<>(BarLayout.blocks());
         list.add(GradeHud.INSTANCE);
+        list.add(NoteHud.INSTANCE);
         list.add(KitHud.INSTANCE);
         list.add(hud);
         list.add(InventoryHud.INSTANCE);

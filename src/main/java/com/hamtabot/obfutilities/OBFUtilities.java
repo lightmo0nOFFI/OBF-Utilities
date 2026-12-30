@@ -1,5 +1,6 @@
 package com.hamtabot.obfutilities;
 
+import com.hamtabot.obfutilities.hud.NoteHud;
 import com.hamtabot.obfutilities.blockshade.BlockShade;
 import com.hamtabot.obfutilities.bossbar.BarLayout;
 import com.hamtabot.obfutilities.bossbar.BossBars;
@@ -117,6 +118,7 @@ public class OBFUtilities implements ClientModInitializer {
         Timers.render(ctx, editing);
         KitHud.INSTANCE.render(ctx, editing);
         GradeHud.INSTANCE.render(ctx, editing);
+        NoteHud.INSTANCE.render(ctx, editing);
         InfoBarHud.render(ctx, editing);
         ProgressHud.renderAll(ctx, editing);
     }

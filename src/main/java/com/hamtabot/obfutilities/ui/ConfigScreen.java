@@ -58,6 +58,7 @@ public class ConfigScreen extends Screen {
         AFK      (Items.RED_BED,         "AFK Timer",     "Temps passé dans ta zone AFK"),
         TIMERS   (Items.CLOCK,           "Timers",        "Chronos et comptes à rebours, affichables à l'écran"),
         OBJECTIVES(Items.TARGET,         "Objectifs",     "Fixe-toi des objectifs de blocs et de mobs, avec leur barre à l'écran"),
+        NOTES    (Items.WRITABLE_BOOK,   "Notes",         "Un pense-bête affiché à l'écran"),
         KITS     (Items.ENDER_CHEST,     "Kits",          "Prévient quand un kit du /kit est disponible"),
         GRADES   (Items.NAME_TAG,        "Grades",        "Temps restant de tes grades du /grade"),
         BLOCKS   (Items.GRASS_BLOCK,     "Blocs suivis",  "Compte des blocs précis en plus des stats globales"),
@@ -144,6 +145,7 @@ public class ConfigScreen extends Screen {
             case AFK       -> buildAfk(c);
             case TIMERS    -> buildTimers(c);
             case OBJECTIVES -> buildObjectives(c);
+            case NOTES     -> buildNotes(c);
             case KITS      -> buildKits(c);
             case GRADES    -> buildGrades(c);
             case BLOCKS    -> buildBlocks(c);
@@ -244,6 +246,14 @@ public class ConfigScreen extends Screen {
 
     private ColorRow color(String title, String description, int def, IntSupplier getter, IntConsumer setter) {
         return new ColorRow(title, description, def, getter, v -> { setter.accept(v); Theme.apply(cfg); });
+    }
+
+    private void buildNotes(List<Component> c) {
+        c.add(new ToggleRow("Afficher la note", "Affiche ta note à l'écran tant qu'elle n'est pas vide.",
+                () -> cfg.noteHudEnabled, v -> cfg.noteHudEnabled = v));
+        c.add(new TextAreaRow("Ex : il manque 32 obsidiennes...", 500, cfg.noteText, v -> cfg.noteText = v).multiline());
+        c.add(new ButtonRow("Placer la note", "Glisse-la où tu veux sur l'écran, coin en bas à droite ou molette pour la taille.",
+                "Modifier", Draw.ButtonStyle.PRIMARY, this::openHudEditor));
     }
 
     private void buildAds(List<Component> c) {

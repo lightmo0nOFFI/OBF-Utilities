@@ -154,6 +154,11 @@ public class ModConfig {
     public HudPos  gradeHudPos       = new HudPos();
     public float   gradeHudScale     = 1.0f;
 
+    public boolean noteHudEnabled = false;
+    public String  noteText       = "";
+    public HudPos  noteHudPos     = new HudPos();
+    public float   noteHudScale   = 1.0f;
+
     public boolean jobBarsEnabled  = false;
     public HudPos  jobBarsPos      = new HudPos();
     public float   jobBarsScale    = 1.0f;
@@ -243,6 +248,8 @@ public class ModConfig {
         kitHudHidden.removeIf(Objects::isNull);
         if (kitServer == null) kitServer = "ONEBLOCK";
         if (gradeHudPos == null) gradeHudPos = new HudPos();
+        if (noteText == null) noteText = "";
+        if (noteHudPos == null) noteHudPos = new HudPos();
         if (jobBarsPos == null) jobBarsPos = new HudPos();
         if (skillBarsPos == null) skillBarsPos = new HudPos();
         if (questBarsPos == null) questBarsPos = new HudPos();
@@ -266,6 +273,7 @@ public class ModConfig {
         invHudScale = HudElement.clampScale(invHudScale);
         kitHudScale = HudElement.clampScale(kitHudScale);
         gradeHudScale = HudElement.clampScale(gradeHudScale);
+        noteHudScale = HudElement.clampScale(noteHudScale);
         jobBarsScale = HudElement.clampScale(jobBarsScale);
         skillBarsScale = HudElement.clampScale(skillBarsScale);
         questBarsScale = HudElement.clampScale(questBarsScale);
