@@ -181,6 +181,7 @@ public final class BossBars {
      */
     public static void reset() {
         ENTRIES.clear();
+        ProgressBar.resetEtas();
         KNOWN.clear();
         GLYPHS.clear();
         textCentre = Float.NaN;

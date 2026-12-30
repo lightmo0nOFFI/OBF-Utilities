@@ -10,8 +10,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
 import java.text.Normalizer;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * One progress card, with every display string prepared when it changes: a job, skill or quest boss bar, or a
@@ -58,8 +60,13 @@ public final class ProgressBar {
     static final int GRADIENT_STEPS = 16;
     private static final long LEVEL_UP_MS = 2500;
 
-    /** Only objectives have an estimate. */
-    private final EtaTracker eta = new EtaTracker();
+    /** A quest bar disappears between two gains and comes back as a new object, so its pace is kept by name. */
+    private static final Map<String, EtaTracker> QUEST_ETAS = new HashMap<>();
+
+    static void resetEtas() { QUEST_ETAS.clear(); }
+
+    /** Only quests and objectives have an estimate. */
+    private final EtaTracker eta;
     private String etaText = "";
     public final Type type;
     private final String name;
@@ -98,6 +105,7 @@ public final class ProgressBar {
     private ProgressBar(Type type, String name, int color, ItemStack icon) {
         this.type = type;
         this.name = name;
+        this.eta = type == Type.QUEST ? QUEST_ETAS.computeIfAbsent(name, k -> new EtaTracker()) : new EtaTracker();
         this.color = color;
         this.icon = icon;
         int dark = Draw.lerpColor(color, 0xFF000000, 0.45f);
@@ -140,6 +148,7 @@ public final class ProgressBar {
         progressText = Format.number((long) current) + " / " + Format.number((long) needed) + (unit.isEmpty() ? "" : " " + unit);
         this.gain = gain == null || gain.isBlank() ? "" : gain.startsWith("+") || gain.startsWith("-") ? gain : "+" + gain;
         cardWidth = -1;
+        if (type == Type.QUEST && !percentFromBar) estimate(current, needed - current);
         if (levelUp) {
             levelUpAt = System.currentTimeMillis();
             // start the new level from an empty bar instead of sliding back across it
@@ -153,11 +162,15 @@ public final class ProgressBar {
         this.done = done;
         this.reversed = countdown;
         long left = countdown ? current : target - current;
+        estimate(target - left, left);
+        if (done) progressText = "Objectif atteint";
+    }
+
+    private void estimate(double done, double left) {
         long now = System.currentTimeMillis();
-        eta.record(0, target - left, left, now);
+        eta.record(0, done, left, now);
         long ms = eta.etaMs(now);
         etaText = ms < 0 ? "" : EtaTracker.format(ms);
-        if (done) progressText = "Objectif atteint";
     }
 
     void updateMaxed(int level) {
@@ -174,7 +187,7 @@ public final class ProgressBar {
     public String name() { return name; }
 
     /** Whether the card keeps room for an estimate. */
-    boolean hasEtaRoom() { return type == Type.OBJECTIVE && OBFUtilities.config.etaEnabled; }
+    boolean hasEtaRoom() { return (type == Type.QUEST || type == Type.OBJECTIVE) && OBFUtilities.config.etaEnabled; }
 
     /** Estimated time left, or empty while it is unknown or not wanted. */
     String etaText() {

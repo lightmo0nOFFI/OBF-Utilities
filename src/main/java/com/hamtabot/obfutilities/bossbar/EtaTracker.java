@@ -3,7 +3,7 @@ package com.hamtabot.obfutilities.bossbar;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/** Estimates the time left on one objective from the player's speed over the last seconds. */
+/** Estimates the time left on one quest or objective from the player's speed over the last seconds. */
 final class EtaTracker {
 
     private static final long WINDOW_MS = 10_000;
